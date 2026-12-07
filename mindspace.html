@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="MINDSPACE — an educational journey through psychiatry, neuroscience, and the science of the human mind.">
+  <title>MINDSPACE | The Science of the Human Mind</title>
+  <style>
+    :root{
+      --navy:#17243a; --navy2:#223653; --ink:#263449; --muted:#718096;
+      --paper:#f7f7f4; --white:#fff; --lav:#e9e8f5; --lav2:#d8d6ed;
+      --blue:#dce8f3; --line:#e7e9ee; --accent:#8d91bd; --green:#dcebe4;
+      --shadow:0 16px 45px rgba(27,43,67,.08); --radius:20px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.6}
+    button,input{font:inherit}
+    button{cursor:pointer}
+    a{color:inherit;text-decoration:none}
+    .topbar{background:var(--navy);color:#eaf0fa;text-align:center;padding:8px 16px;font-size:.76rem;letter-spacing:.13em}
+    header{position:sticky;top:0;z-index:20;background:rgba(247,247,244,.93);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+    .nav{max-width:1180px;margin:auto;padding:15px 24px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .brand{display:flex;align-items:center;gap:10px;font-weight:850;letter-spacing:.16em;color:var(--navy);font-size:1.12rem}
+    .brand-mark{width:34px;height:34px;border-radius:11px;background:var(--lav);display:grid;place-items:center;font-size:19px}
+    .navlinks{display:flex;gap:22px;align-items:center;font-size:.88rem;color:#536176}
+    .navlinks a:hover{color:#8b8dbb}
+    .nav-cta,.primary{border:0;border-radius:999px;background:var(--navy);color:white;padding:11px 18px;font-weight:650}
+    .menu-btn{display:none;border:1px solid var(--line);background:white;border-radius:10px;padding:8px 11px;color:var(--navy)}
+    .wrap{max-width:1180px;margin:auto;padding:0 24px}
+    .hero{background:var(--navy);color:white;overflow:hidden;position:relative}
+    .hero:after{content:"";position:absolute;width:520px;height:520px;border:1px solid rgba(220,232,243,.14);border-radius:50%;right:-100px;top:-180px;box-shadow:0 0 0 55px rgba(220,232,243,.035),0 0 0 110px rgba(220,232,243,.025)}
+    .hero-inner{min-height:570px;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:35px;padding-top:65px;padding-bottom:65px;position:relative;z-index:1}
+    .eyebrow{font-size:.73rem;letter-spacing:.2em;text-transform:uppercase;color:#bfc9e2;font-weight:750}
+    h1{font-size:clamp(3.2rem,7vw,6.4rem);line-height:.98;letter-spacing:-.065em;margin:20px 0}
+    h1 span{color:#c9c7e8}
+    .hero p{max-width:540px;color:#d5deeb;font-size:1.05rem}
+    .hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+    .hero .primary{background:#e8e7f5;color:var(--navy);padding:13px 21px}
+    .secondary{border:1px solid rgba(255,255,255,.35);border-radius:999px;color:white;padding:12px 20px}
+    .hero-art{min-height:350px;display:grid;place-items:center;position:relative}
+    .orbit{width:min(390px,80vw);aspect-ratio:1;border-radius:50%;border:1px solid rgba(218,229,243,.25);display:grid;place-items:center;position:relative;background:radial-gradient(circle,rgba(207,210,239,.13),transparent 65%)}
+    .orbit:before,.orbit:after{content:"";position:absolute;border:1px solid rgba(218,229,243,.2);border-radius:50%;inset:35px}
+    .orbit:after{inset:75px}
+    .brain{font-size:clamp(7rem,16vw,12rem);filter:drop-shadow(0 15px 25px rgba(0,0,0,.2));z-index:1}
+    .orbit-label{position:absolute;background:#263956;border:1px solid rgba(255,255,255,.17);border-radius:12px;padding:8px 12px;font-size:.72rem;color:#e6ebf5;letter-spacing:.08em}
+    .label-a{top:13%;left:-3%}.label-b{right:-5%;top:43%}.label-c{bottom:9%;left:8%}
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(255,255,255,.12);border-top:1px solid rgba(255,255,255,.12)}
+    .stat{padding:22px 10px;text-align:center;color:#d7dfec;font-size:.8rem;letter-spacing:.04em}
+    .stat strong{display:block;color:white;font-size:1.2rem;letter-spacing:0}
+    section{padding:88px 0}
+    .section-head{display:flex;justify-content:space-between;align-items:end;gap:25px;margin-bottom:32px}
+    .kicker{color:#898bb5;font-size:.72rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase}
+    h2{font-size:clamp(2rem,4vw,3.2rem);line-height:1.1;letter-spacing:-.045em;color:var(--navy);margin:10px 0}
+    .section-head p{max-width:440px;color:var(--muted);margin:0}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .card{background:white;border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:0 5px 20px rgba(27,43,67,.025);transition:.2s}
+    .card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+    .card-icon{width:48px;height:48px;border-radius:15px;background:var(--lav);display:grid;place-items:center;font-size:1.4rem;margin-bottom:19px}
+    .card h3{margin:0 0 8px;color:var(--navy);font-size:1.12rem}
+    .card p{color:var(--muted);font-size:.91rem;margin:0 0 18px}
+    .text-link{border:0;background:none;padding:0;color:#7779a9;font-weight:750;font-size:.86rem}
+    .text-link:hover{color:var(--navy)}
+    .pathway{background:#eeeff5}
+    .path-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+    .path-step{background:white;border-radius:16px;padding:20px;display:flex;gap:15px;align-items:flex-start}
+    .number{width:32px;height:32px;flex:none;border-radius:50%;background:var(--navy);color:white;display:grid;place-items:center;font-size:.8rem;font-weight:800}
+    .path-step h3{font-size:.98rem;margin:0 0 5px;color:var(--navy)}
+    .path-step p{font-size:.83rem;color:var(--muted);margin:0}
+    .feature{display:grid;grid-template-columns:1fr 1fr;gap:45px;align-items:center}
+    .feature-panel{background:var(--navy);color:white;border-radius:26px;padding:34px;min-height:300px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
+    .feature-panel:after{content:"";position:absolute;width:270px;height:270px;border:1px solid #ffffff22;border-radius:50%;right:-70px;bottom:-100px;box-shadow:0 0 0 35px #ffffff08,0 0 0 70px #ffffff06}
+    .feature-panel .big{font-size:4rem;position:relative;z-index:1}
+    .feature-panel h3{font-size:1.6rem;max-width:320px;position:relative;z-index:1}
+    .feature-copy p{color:var(--muted)}
+    .tag{display:inline-block;border-radius:999px;background:var(--lav);color:#666b9b;padding:5px 10px;font-size:.72rem;font-weight:750;margin:3px}
+    .quiz-area{background:#f0f1f5}
+    .quiz-box{max-width:760px;background:white;border:1px solid var(--line);border-radius:22px;padding:28px;box-shadow:var(--shadow)}
+    .quiz-meta{display:flex;justify-content:space-between;color:var(--muted);font-size:.8rem;margin-bottom:18px}
+    .quiz-box h3{font-size:1.25rem;color:var(--navy);margin:0 0 18px}
+    .answers{display:grid;gap:10px}
+    .answer{border:1px solid var(--line);background:white;text-align:left;padding:13px 15px;border-radius:12px;color:var(--ink)}
+    .answer:hover{border-color:#a5a5cc;background:#fafaff}
+    .answer.correct{background:#e7f2ec;border-color:#8cb8a0}
+    .answer.wrong{background:#f8e9e8;border-color:#d6a09c}
+    .feedback{margin-top:15px;padding:12px 14px;border-radius:12px;background:#f1f2f8;color:#4f5b70;font-size:.9rem;display:none}
+    .quiz-bottom{display:flex;justify-content:space-between;align-items:center;margin-top:20px;gap:15px}
+    .progress{height:5px;background:#eceef3;border-radius:10px;overflow:hidden;flex:1}
+    .progress span{display:block;height:100%;background:#999ac4;width:0;transition:.3s}
+    .glossary{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+    .term{background:white;border:1px solid var(--line);border-radius:14px;padding:17px 19px}
+    .term strong{color:var(--navy);display:block;margin-bottom:4px}
+    .term span{font-size:.87rem;color:var(--muted)}
+    .disclaimer{background:#fff8e9;border:1px solid #f0e5c9;border-radius:14px;padding:16px 18px;color:#786746;font-size:.86rem}
+    footer{background:var(--navy);color:#d7dfec;padding:45px 0}
+    .footer-inner{display:flex;justify-content:space-between;gap:25px;align-items:center;flex-wrap:wrap}
+    footer .brand{color:white}footer p{font-size:.82rem;color:#aebbd0;margin:8px 0 0}
+    .modal{position:fixed;inset:0;background:rgba(13,23,39,.62);z-index:50;display:none;align-items:center;justify-content:center;padding:20px}
+    .modal.open{display:flex}
+    .modal-content{max-width:650px;width:100%;max-height:85vh;overflow:auto;background:white;border-radius:22px;padding:28px;position:relative}
+    .close{position:absolute;right:18px;top:15px;border:0;background:#f0f1f5;border-radius:50%;width:34px;height:34px;font-size:1.2rem}
+    .modal-content h2{font-size:2rem;padding-right:30px}
+    .modal-content p,.modal-content li{color:#5f6d80}
+    .modal-content h4{color:var(--navy);margin-bottom:4px}
+    @media(max-width:850px){
+      .navlinks{display:none;position:absolute;top:65px;left:15px;right:15px;background:white;border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--shadow);flex-direction:column;align-items:flex-start}
+      .navlinks.show{display:flex}.menu-btn{display:block}.nav-cta{display:none}
+      .hero-inner{grid-template-columns:1fr;text-align:center;padding-top:55px}.hero p{margin:auto}.hero-actions{justify-content:center}.hero-art{min-height:300px}
+      .grid{grid-template-columns:repeat(2,1fr)}.path-grid{grid-template-columns:repeat(2,1fr)}
+      .feature{grid-template-columns:1fr}.section-head{display:block}.section-head p{margin-top:12px}
+    }
+    @media(max-width:560px){
+      .wrap{padding:0 17px}section{padding:65px 0}.grid,.path-grid,.glossary{grid-template-columns:1fr}
+      .hero-inner{min-height:auto}.orbit{width:270px}.brain{font-size:7rem}.label-a{left:-8%}.label-b{right:-10%}
+      .stats{grid-template-columns:1fr}.stat{padding:13px}
+      .quiz-box{padding:20px}.quiz-bottom{align-items:stretch;flex-direction:column}
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">AN EDUCATIONAL PLATFORM · PSYCHIATRY · NEUROSCIENCE</div>
+  <header>
+    <nav class="nav">
+      <a class="brand" href="#home"><span class="brand-mark">🧠</span> MINDSPACE</a>
+      <div class="navlinks" id="navlinks">
+        <a href="#explore">Explore</a><a href="#pathway">Learning pathway</a><a href="#cases">Clinical thinking</a><a href="#quiz">Quiz center</a><a href="#glossary">Glossary</a>
+      </div>
+      <a class="nav-cta" href="#pathway">Start learning ↗</a>
+      <button class="menu-btn" id="menuBtn" aria-label="Open navigation">☰</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="wrap hero-inner">
+        <div>
+          <div class="eyebrow">A deeper look into the human mind</div>
+          <h1>Understand<br><span>the mind.</span></h1>
+          <p>A learning space dedicated to psychiatry, neuroscience, and the science behind human thought, emotion, and behavior.</p>
+          <div class="hero-actions">
+            <a class="primary" href="#explore">Explore the library ↗</a>
+            <a class="secondary" href="#pathway">View learning pathway</a>
+          </div>
+        </div>
+        <div class="hero-art" aria-label="Brain illustration">
+          <div class="orbit"><div class="brain">🧠</div><span class="orbit-label label-a">NEUROSCIENCE</span><span class="orbit-label label-b">COGNITION</span><span class="orbit-label label-c">PSYCHIATRY</span></div>
+        </div>
+      </div>
+      <div class="stats">
+        <div class="stat"><strong>01</strong>Start with the foundations</div>
+        <div class="stat"><strong>02</strong>Connect brain and behavior</div>
+        <div class="stat"><strong>03</strong>Practice clinical reasoning</div>
+      </div>
+    </section>
+
+    <section id="explore">
+      <div class="wrap">
+        <div class="section-head">
+          <div><div class="kicker">Explore the disciplines</div><h2>A science with many layers.</h2></div>
+          <p>Psychiatry sits at the intersection of biology, psychology, medicine, and the lived experience of being human.</p>
+        </div>
+        <div class="grid">
+          <article class="card"><div class="card-icon">🧠</div><h3>Psychiatry</h3><p>Explore mental disorders, clinical assessment, diagnosis, treatment, and the practice of mental healthcare.</p><button class="text-link" data-topic="psychiatry">Explore topic ↗</button></article>
+          <article class="card"><div class="card-icon">⚡</div><h3>Neuroscience</h3><p>Study the nervous system, brain structures, neural circuits, and how biological processes shape behavior.</p><button class="text-link" data-topic="neuroscience">Explore topic ↗</button></article>
+          <article class="card"><div class="card-icon">🧬</div><h3>Psychopharmacology</h3><p>Understand how psychiatric medications interact with receptors, neurotransmitters, and neural pathways.</p><button class="text-link" data-topic="pharmacology">Explore topic ↗</button></article>
+          <article class="card"><div class="card-icon">🔎</div><h3>Clinical Psychology</h3><p>Learn about cognition, emotion, behavior, psychological assessment, and evidence-based therapies.</p><button class="text-link" data-topic="psychology">Explore topic ↗</button></article>
+          <article class="card"><div class="card-icon">📚</div><h3>Diagnostic Concepts</h3><p>Become familiar with diagnostic frameworks, symptom patterns, differential diagnosis, and clinical language.</p><button class="text-link" data-topic="diagnosis">Explore topic ↗</button></article>
+          <article class="card"><div class="card-icon">🩺</div><h3>Clinical Cases</h3><p>Practice structured reasoning with fictional educational cases. Learn to ask what else could explain a symptom.</p><button class="text-link" data-topic="cases">Explore topic ↗</button></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="pathway" id="pathway">
+      <div class="wrap">
+        <div class="section-head"><div><div class="kicker">Your study roadmap</div><h2>Build knowledge, step by step.</h2></div><p>A suggested beginner-friendly sequence. Each subject builds on the concepts introduced before it.</p></div>
+        <div class="path-grid">
+          <div class="path-step"><span class="number">01</span><div><h3>Foundations of Psychiatry</h3><p>What psychiatry is, mental health, biopsychosocial model.</p></div></div>
+          <div class="path-step"><span class="number">02</span><div><h3>Neuroanatomy</h3><p>Major brain regions, lobes, limbic system, basal ganglia.</p></div></div>
+          <div class="path-step"><span class="number">03</span><div><h3>Neurophysiology</h3><p>Neurons, action potentials, synapses, neural signaling.</p></div></div>
+          <div class="path-step"><span class="number">04</span><div><h3>Neurotransmitters</h3><p>Dopamine, serotonin, GABA, glutamate, norepinephrine.</p></div></div>
+          <div class="path-step"><span class="number">05</span><div><h3>Psychiatric Disorders</h3><p>Learn symptom clusters and diagnostic principles.</p></div></div>
+          <div class="path-step"><span class="number">06</span><div><h3>Psychopharmacology</h3><p>Medication classes, mechanisms, benefits, and risks.</p></div></div>
+          <div class="path-step"><span class="number">07</span><div><h3>Psychological Treatments</h3><p>CBT, exposure therapy, DBT, and other approaches.</p></div></div>
+          <div class="path-step"><span class="number">08</span><div><h3>Clinical Reasoning</h3><p>History-taking, formulation, differential diagnosis.</p></div></div>
+          <div class="path-step"><span class="number">09</span><div><h3>Research Literacy</h3><p>Evidence, study design, bias, and reading scientific papers.</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="cases">
+      <div class="wrap feature">
+        <div class="feature-panel"><div class="eyebrow">Think beyond the symptom</div><div class="big">⌕</div><h3>Good clinical thinking begins with good questions.</h3></div>
+        <div class="feature-copy"><div class="kicker">Clinical reasoning lab</div><h2>Observe. Question. Connect.</h2><p>Clinical reasoning is not simply matching a symptom to a diagnosis. It involves understanding context, duration, severity, functional impact, medical causes, and alternative explanations.</p><p>Explore these core concepts:</p><div><span class="tag">Presenting concern</span><span class="tag">History</span><span class="tag">Differential diagnosis</span><span class="tag">Risk assessment</span><span class="tag">Formulation</span></div><br><button class="primary" data-topic="cases">Open case-learning guide</button></div>
+      </div>
+    </section>
+
+    <section class="quiz-area" id="quiz">
+      <div class="wrap">
+        <div class="section-head"><div><div class="kicker">Check your understanding</div><h2>Quiz center.</h2></div><p>Try a few introductory questions. Choose an answer to see an explanation, not just a score.</p></div>
+        <div class="quiz-box">
+          <div class="quiz-meta"><span id="questionCount">Question 1 of 5</span><span id="score">Score: 0</span></div>
+          <div class="progress"><span id="progressBar"></span></div>
+          <h3 id="question">What is the primary role of a neuron?</h3>
+          <div class="answers" id="answers"></div>
+          <div class="feedback" id="feedback" aria-live="polite"></div>
+          <div class="quiz-bottom"><span id="quizHint" style="font-size:.8rem;color:#788397">Select one answer to continue.</span><button class="primary" id="nextBtn" disabled>Next question →</button></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="glossary">
+      <div class="wrap">
+        <div class="section-head"><div><div class="kicker">Build your medical vocabulary</div><h2>The language of the mind.</h2></div><p>A small starter glossary. Understanding terminology makes advanced lectures and research papers easier to follow.</p></div>
+        <div class="glossary">
+          <div class="term"><strong>Neurotransmitter</strong><span>A chemical messenger that transmits signals between neurons or to other target cells.</span></div>
+          <div class="term"><strong>Synapse</strong><span>A specialized junction through which a neuron communicates with another cell.</span></div>
+          <div class="term"><strong>Etiology</strong><span>The cause or origin of a disease or condition.</span></div>
+          <div class="term"><strong>Pathophysiology</strong><span>The functional changes associated with a disease or abnormal condition.</span></div>
+          <div class="term"><strong>Differential diagnosis</strong><span>A list of conditions that could explain a person's signs and symptoms.</span></div>
+          <div class="term"><strong>Cognition</strong><span>Mental processes such as attention, memory, learning, and reasoning.</span></div>
+          <div class="term"><strong>Affect</strong><span>The observable expression of emotion during an interaction or assessment.</span></div>
+          <div class="term"><strong>Comorbidity</strong><span>The presence of two or more conditions in the same person.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section style="padding-top:0">
+      <div class="wrap"><div class="disclaimer"><strong>Educational notice:</strong> MINDSPACE is a learning project, not a medical service. Its content does not provide personal diagnosis or treatment advice and should not replace qualified professional care. Diagnostic manuals and clinical guidelines are updated; always consult current authoritative sources when studying clinical practice.</div></div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <div><a class="brand" href="#home"><span class="brand-mark">🧠</span> MINDSPACE</a><p>The science of the human mind.</p></div>
+      <div style="font-size:.8rem;color:#aebbd0">An independent educational concept · Built for curious minds</div>
+    </div>
+  </footer>
+
+  <div class="modal" id="topicModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-content"><button class="close" id="closeModal" aria-label="Close">×</button><div class="kicker">MINDSPACE STUDY NOTES</div><h2 id="modalTitle">Topic</h2><div id="modalBody"></div></div>
+  </div>
+
+  <script>
+    const topicContent = {
+      psychiatry: {
+        title:"Introduction to Psychiatry",
+        body:`<p><strong>Psychiatry</strong> is the medical specialty concerned with the assessment, diagnosis, prevention, and treatment of mental, emotional, and behavioral conditions.</p>
+        <h4>The biopsychosocial model</h4><p>Mental health is influenced by interacting biological, psychological, and social factors. These dimensions are not competing explanations; they can all contribute to a person's experience.</p>
+        <h4>What does an assessment consider?</h4><ul><li>Presenting concerns and the person's own goals</li><li>Symptoms, timeline, severity, and impact on daily life</li><li>Medical history, medications, sleep, and substance use</li><li>Psychosocial context, strengths, and support</li><li>Safety, risk, and possible alternative explanations</li></ul>`
+      },
+      neuroscience: {
+        title:"Foundations of Neuroscience",
+        body:`<p><strong>Neuroscience</strong> is the scientific study of the nervous system, from molecules and individual neurons to brain networks and behavior.</p>
+        <h4>Start with the neuron</h4><p>Neurons receive, integrate, and transmit information. Electrical changes along the cell membrane and chemical signaling at synapses allow neural communication.</p>
+        <h4>Useful structures to learn</h4><ul><li><strong>Prefrontal cortex:</strong> involved in planning, decision-making, and cognitive control.</li><li><strong>Amygdala:</strong> contributes to processing emotionally significant information.</li><li><strong>Hippocampus:</strong> important for forming and organizing many types of memories.</li><li><strong>Thalamus:</strong> a major relay and processing hub for information reaching the cortex.</li></ul><p>Brain functions arise from connected networks; avoid treating any one region as responsible for a single complex emotion or behavior.</p>`
+      },
+      pharmacology: {
+        title:"Introduction to Psychopharmacology",
+        body:`<p><strong>Psychopharmacology</strong> studies how medications affect mood, thought, perception, and behavior through their actions in the nervous system.</p>
+        <h4>Core concepts</h4><ul><li><strong>Receptor:</strong> a molecule that binds a signaling substance and can trigger a cellular response.</li><li><strong>Agonist:</strong> activates a receptor.</li><li><strong>Antagonist:</strong> blocks or reduces receptor activation.</li><li><strong>Reuptake:</strong> the process by which a released neurotransmitter is taken back into a cell.</li></ul><p>Medication effects are complex and cannot usually be reduced to a simple “chemical imbalance” explanation. Treatment decisions require a qualified clinician.</p>`
+      },
+      psychology: {
+        title:"Clinical Psychology",
+        body:`<p>Clinical psychology applies psychological science to understand and support people experiencing emotional, cognitive, and behavioral difficulties.</p>
+        <h4>Some major approaches</h4><ul><li><strong>CBT:</strong> examines relationships between thoughts, feelings, and behaviors.</li><li><strong>Behavioral approaches:</strong> focus on learning, reinforcement, and behavior patterns.</li><li><strong>DBT:</strong> teaches skills involving emotion regulation, distress tolerance, mindfulness, and interpersonal effectiveness.</li><li><strong>Psychodynamic approaches:</strong> explore patterns, relationships, and processes that may occur outside awareness.</li></ul>`
+      },
+      diagnosis: {
+        title:"Understanding Diagnostic Frameworks",
+        body:`<p>Diagnostic frameworks provide shared language and criteria to support clinical communication and research. They do not capture the entirety of a person's identity or experience.</p>
+        <h4>Important distinctions</h4><ul><li>A symptom is an experience or change reported by a person.</li><li>A sign is an observation identified during assessment.</li><li>A syndrome is a recognizable cluster of symptoms and signs.</li><li>A diagnosis is a clinical conclusion based on defined criteria and professional judgment.</li></ul><p>The DSM-5-TR and ICD-11 are major classification resources. Neither should be used as a self-diagnosis checklist.</p>`
+      },
+      cases: {
+        title:"Clinical Reasoning: A Starter Guide",
+        body:`<p>Clinical reasoning is a structured process for making sense of information while remaining open to uncertainty.</p>
+        <h4>A useful framework</h4><ol><li>Clarify the main concern in the person's own words.</li><li>Establish onset, duration, pattern, and context.</li><li>Assess functional impact and relevant safety concerns.</li><li>Consider psychological, social, and medical explanations.</li><li>Develop a differential rather than jumping to one label.</li><li>Identify what additional information would change the working formulation.</li></ol><p><strong>Remember:</strong> fictional cases are useful for learning, but real assessments require training, consent, context, and professional supervision.</p>`
+      }
+    };
+
+    const modal = document.getElementById('topicModal');
+    document.querySelectorAll('[data-topic]').forEach(button => {
+      button.addEventListener('click', () => {
+        const data = topicContent[button.dataset.topic];
+        if (!data) return;
+        document.getElementById('modalTitle').textContent = data.title;
+        document.getElementById('modalBody').innerHTML = data.body;
+        modal.classList.add('open');
+      });
+    });
+    function closeModal(){modal.classList.remove('open')}
+    document.getElementById('closeModal').addEventListener('click', closeModal);
+    modal.addEventListener('click', e => {if(e.target === modal) closeModal()});
+    document.addEventListener('keydown', e => {if(e.key === 'Escape') closeModal()});
+
+    document.getElementById('menuBtn').addEventListener('click', () => {
+      document.getElementById('navlinks').classList.toggle('show');
+    });
+    document.querySelectorAll('.navlinks a').forEach(a => a.addEventListener('click', () => document.getElementById('navlinks').classList.remove('show')));
+
+    const questions = [
+      {q:"What is the primary role of a neuron?",a:["To store oxygen","To receive and transmit information","To produce hormones only","To digest nutrients"],c:1,e:"Neurons are specialized cells that receive, integrate, and transmit information using electrical and chemical signals."},
+      {q:"Which structure is especially important for forming many types of new memories?",a:["Hippocampus","Cerebellum","Spinal cord","Optic nerve"],c:0,e:"The hippocampus is important for forming and organizing many types of memories, although memory depends on wider brain networks."},
+      {q:"What does the term 'etiology' mean?",a:["The expected outcome","The cause or origin","A treatment plan","A symptom checklist"],c:1,e:"Etiology refers to the cause or origin of a disease or condition."},
+      {q:"Which model considers biological, psychological, and social influences?",a:["Behavior-only model","Biopsychosocial model","Single-neuron model","Anatomical model"],c:1,e:"The biopsychosocial model considers how biological, psychological, and social factors interact in health and illness."},
+      {q:"What is a differential diagnosis?",a:["A confirmed final answer in every case","A medication side effect","A set of possible explanations to consider","A type of brain scan"],c:2,e:"A differential diagnosis is a list of plausible conditions that could explain the findings. It helps clinicians avoid premature conclusions."}
+    ];
+    let current=0, score=0, answered=false;
+    const questionEl=document.getElementById('question'), answersEl=document.getElementById('answers');
+    const feedbackEl=document.getElementById('feedback'), nextBtn=document.getElementById('nextBtn');
+    function renderQuestion(){
+      answered=false;const item=questions[current];
+      document.getElementById('questionCount').textContent=`Question ${current+1} of ${questions.length}`;
+      document.getElementById('score').textContent=`Score: ${score}`;
+      document.getElementById('progressBar').style.width=`${current/questions.length*100}%`;
+      questionEl.textContent=item.q;answersEl.innerHTML='';feedbackEl.style.display='none';feedbackEl.textContent='';
+      item.a.forEach((answer,index)=>{
+        const btn=document.createElement('button');btn.className='answer';btn.textContent=answer;
+        btn.addEventListener('click',()=>chooseAnswer(index));answersEl.appendChild(btn);
+      });
+      nextBtn.disabled=true;nextBtn.textContent=current===questions.length-1?'See results →':'Next question →';
+      document.getElementById('quizHint').textContent='Select one answer to continue.';
+    }
+    function chooseAnswer(index){
+      if(answered)return;answered=true;const item=questions[current];const buttons=[...answersEl.children];
+      buttons.forEach((b,i)=>{b.disabled=true;if(i===item.c)b.classList.add('correct');if(i===index&&i!==item.c)b.classList.add('wrong')});
+      if(index===item.c)score++;
+      document.getElementById('score').textContent=`Score: ${score}`;
+      feedbackEl.textContent=(index===item.c?'Correct! ':'Not quite. ')+item.e;feedbackEl.style.display='block';
+      nextBtn.disabled=false;document.getElementById('quizHint').textContent='Read the explanation, then continue.';
+    }
+    nextBtn.addEventListener('click',()=>{
+      if(!answered)return;
+      if(current<questions.length-1){current++;renderQuestion();}
+      else{
+        questionEl.textContent=`You scored ${score} out of ${questions.length}.`;
+        answersEl.innerHTML='<p style="color:#657287">Learning is a process. Review the explanations and try again whenever you like.</p>';
+        feedbackEl.style.display='block';feedbackEl.textContent=score===5?'Excellent work — a perfect score!':'Keep exploring the study notes and give it another try.';
+        nextBtn.disabled=false;nextBtn.textContent='Try again ↻';nextBtn.onclick=()=>{current=0;score=0;nextBtn.onclick=null;renderQuestion()};
+        document.getElementById('progressBar').style.width='100%';
+      }
+    });
+    renderQuestion();
+  </script>
+</body>
+</html>
